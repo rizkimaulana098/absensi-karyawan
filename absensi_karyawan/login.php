@@ -45,14 +45,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             session_regenerate_id(true);
 
             $_SESSION['user_id'] = $user['id'];
-            $_SESSION['username'] = $user['username'];
-            $_SESSION['role'] = $user['role'];
+$_SESSION['username'] = $user['username'];
+$_SESSION['role'] = $user['role'];
 
-            // Arahkan ke halaman sesuai peran
-            if ($user['role'] === 'admin') {
-                header('Location: dashboard.php');
-                exit;
-            }
+// Simpan ID karyawan ke session
+if ($user['role'] === 'karyawan') {
+    $_SESSION['karyawan_id'] = $user['karyawan_id'];
+}
 
             if ($user['role'] === 'karyawan') {
                 header('Location: dashboard_karyawan.php');
@@ -124,7 +123,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </form>
 
             <p class="small text-secondary text-center mt-4 mb-0">
-                Sistem Informasi Absensi Karyawan
+                 Absensi Karyawan UD Penggilingan Pak Min
             </p>
 
         </div>
